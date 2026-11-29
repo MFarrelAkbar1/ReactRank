@@ -22,7 +22,7 @@ function countTests(tests: FileMap): number {
   return Object.values(tests).reduce((n, code) => n + (code.match(/^\s*(?:test|it)\s*\(/gm)?.length ?? 0), 0)
 }
 
-const DIFFICULTY_ORDER: Record<Difficulty, number> = { Easy: 0, Medium: 1, Hard: 2 }
+const DIFFICULTY_ORDER: Record<Difficulty, number> = { Beginner: 0, Easy: 1, Medium: 2, Hard: 3 }
 
 export const challenges: Challenge[] = Object.entries(metaFiles)
   .map(([path, meta]) => {
@@ -46,3 +46,12 @@ export function getChallenge(slug: string): Challenge | undefined {
 }
 
 export const allTopics: string[] = [...new Set(challenges.flatMap((c) => c.topics))].sort()
+
+/** The beginner tutorial lessons, in order. */
+export const tutorial: Challenge[] = challenges.filter((c) => c.difficulty === 'Beginner')
+
+/** The challenge after this one in the list order (tutorial lessons first), if any. */
+export function getNextChallenge(slug: string): Challenge | undefined {
+  const i = challenges.findIndex((c) => c.slug === slug)
+  return i >= 0 ? challenges[i + 1] : undefined
+}

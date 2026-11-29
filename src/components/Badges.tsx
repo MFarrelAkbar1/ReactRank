@@ -1,6 +1,7 @@
 import type { ChallengeProgress, Difficulty } from '../lib/types'
 
 const DIFF_STYLES: Record<Difficulty, string> = {
+  Beginner: 'text-sky-400 bg-sky-400/10 ring-sky-400/30',
   Easy: 'text-emerald-400 bg-emerald-400/10 ring-emerald-400/30',
   Medium: 'text-amber-400 bg-amber-400/10 ring-amber-400/30',
   Hard: 'text-rose-400 bg-rose-400/10 ring-rose-400/30',

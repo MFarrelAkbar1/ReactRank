@@ -1,0 +1,9 @@
+{
+  "slug": "learn-07-lists",
+  "title": "Lesson 7: Rendering Lists",
+  "difficulty": "Beginner",
+  "topics": ["list rendering", "keys"],
+  "order": 7,
+  "estimatedMinutes": 10,
+  "language": "react"
+}

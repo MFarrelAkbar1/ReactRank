@@ -1,0 +1,9 @@
+{
+  "slug": "learn-06-conditional",
+  "title": "Lesson 6: Show and Hide",
+  "difficulty": "Beginner",
+  "topics": ["conditional rendering", "useState"],
+  "order": 6,
+  "estimatedMinutes": 10,
+  "language": "react"
+}

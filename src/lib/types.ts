@@ -1,4 +1,4 @@
-export type Difficulty = 'Easy' | 'Medium' | 'Hard'
+export type Difficulty = 'Beginner' | 'Easy' | 'Medium' | 'Hard'
 export type Language = 'react' | 'php'
 
 export interface ChallengeMeta {

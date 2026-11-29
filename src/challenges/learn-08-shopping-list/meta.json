@@ -1,0 +1,9 @@
+{
+  "slug": "learn-08-shopping-list",
+  "title": "Lesson 8: Putting It Together",
+  "difficulty": "Beginner",
+  "topics": ["useState", "controlled inputs", "list rendering", "immutability"],
+  "order": 8,
+  "estimatedMinutes": 15,
+  "language": "react"
+}

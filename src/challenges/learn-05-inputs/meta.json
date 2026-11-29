@@ -1,0 +1,9 @@
+{
+  "slug": "learn-05-inputs",
+  "title": "Lesson 5: Text Inputs",
+  "difficulty": "Beginner",
+  "topics": ["controlled inputs", "useState", "events"],
+  "order": 5,
+  "estimatedMinutes": 10,
+  "language": "react"
+}

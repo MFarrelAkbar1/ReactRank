@@ -1,0 +1,9 @@
+{
+  "slug": "learn-04-usestate",
+  "title": "Lesson 4: State and Events",
+  "difficulty": "Beginner",
+  "topics": ["useState", "events"],
+  "order": 4,
+  "estimatedMinutes": 10,
+  "language": "react"
+}

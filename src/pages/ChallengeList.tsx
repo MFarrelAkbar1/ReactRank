@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { allTopics, challenges } from '../lib/challenges'
+import { allTopics, challenges, tutorial } from '../lib/challenges'
 import { getProgress } from '../lib/storage'
-import type { Difficulty } from '../lib/types'
+import type { Difficulty, ProgressMap } from '../lib/types'
 import { DifficultyBadge, StatusBadge, TopicTag, statusOf } from '../components/Badges'
 import { Navbar } from '../components/Navbar'
 
-const DIFFICULTIES: Difficulty[] = ['Easy', 'Medium', 'Hard']
+const DIFFICULTIES: Difficulty[] = ['Beginner', 'Easy', 'Medium', 'Hard']
 
 export default function ChallengeList() {
   const progress = useMemo(() => getProgress(), [])
@@ -48,6 +48,8 @@ export default function ChallengeList() {
             <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} />
           </div>
         </section>
+
+        <TutorialPath progress={progress} />
 
         <div className="flex flex-col gap-6 md:flex-row">
           <aside className="w-full shrink-0 space-y-5 md:w-56">
@@ -124,5 +126,65 @@ export default function ChallengeList() {
         </div>
       </main>
     </div>
+  )
+}
+
+/** Step-by-step lessons for people new to React, shown above the challenge list. */
+function TutorialPath({ progress }: { progress: ProgressMap }) {
+  if (tutorial.length === 0) return null
+  const done = tutorial.filter((c) => progress[c.slug]?.solved).length
+  const next = tutorial.find((c) => !progress[c.slug]?.solved)
+  const firstEasy = challenges.find((c) => c.difficulty === 'Easy')
+
+  return (
+    <section className="mb-8 rounded-lg border border-sky-500/30 bg-sky-500/5 p-5" data-testid="tutorial-path">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-lg font-bold text-white">
+            {done === 0 ? 'New to React? Start with the Tutorial' : 'Tutorial'}
+          </h2>
+          <p className="mt-1 text-sm text-slate-400">
+            {next
+              ? `${tutorial.length} short lessons, one idea at a time, until you are ready for the Easy challenges. ${done}/${tutorial.length} done.`
+              : 'You finished every lesson. You are ready for the Easy challenges!'}
+          </p>
+        </div>
+        {next ? (
+          <Link to={`/challenge/${next.slug}`} className="btn-primary">
+            {done === 0 ? 'Start tutorial →' : `Continue: Lesson ${tutorial.indexOf(next) + 1} →`}
+          </Link>
+        ) : (
+          firstEasy && (
+            <Link to={`/challenge/${firstEasy.slug}`} className="btn-primary">
+              Try {firstEasy.title} →
+            </Link>
+          )
+        )}
+      </div>
+      <ol className="mt-4 flex flex-wrap gap-2">
+        {tutorial.map((c, i) => {
+          const solved = progress[c.slug]?.solved
+          const current = c === next
+          return (
+            <li key={c.slug}>
+              <Link
+                to={`/challenge/${c.slug}`}
+                title={c.title}
+                className={`flex items-center gap-2 rounded-full px-3 py-1 text-xs ring-1 transition ${
+                  solved
+                    ? 'bg-emerald-500/10 text-emerald-300 ring-emerald-500/30 hover:bg-emerald-500/20'
+                    : current
+                      ? 'bg-sky-500/15 text-sky-200 ring-sky-400/60 hover:bg-sky-500/25'
+                      : 'text-slate-400 ring-slate-700 hover:text-slate-200'
+                }`}
+              >
+                <span className="font-semibold">{solved ? '✓' : i + 1}</span>
+                <span>{c.title.replace(/^Lesson \d+:\s*/, '')}</span>
+              </Link>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
   )
 }

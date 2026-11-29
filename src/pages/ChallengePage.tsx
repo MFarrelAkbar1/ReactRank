@@ -11,7 +11,7 @@ import {
   useSandpack,
 } from '@codesandbox/sandpack-react'
 import type { SandpackFiles } from '@codesandbox/sandpack-react'
-import { getChallenge } from '../lib/challenges'
+import { getChallenge, getNextChallenge, tutorial } from '../lib/challenges'
 import { clearCode, getChallengeProgress, loadCode, markSolutionRevealed, recordAttempt, saveCode } from '../lib/storage'
 import type { Challenge, ChallengeProgress, FileMap, RunResult } from '../lib/types'
 import { DifficultyBadge } from '../components/Badges'
@@ -220,7 +220,7 @@ function Workspace({ challenge, onReset }: { challenge: Challenge; onReset: () =
         <SandpackPreview showOpenInCodeSandbox={false} showRefreshButton style={{ height: '100%' }} />
       </div>
       <div className={rightTab === 'tests' ? 'h-full overflow-auto' : 'hidden'}>
-        <TestResults status={runner.status} result={result} />
+        <TestResults status={runner.status} result={result} next={getNextChallenge(challenge.slug)} />
       </div>
     </PanelShell>
   )
@@ -231,6 +231,11 @@ function Workspace({ challenge, onReset }: { challenge: Challenge; onReset: () =
         <span className="hidden text-slate-600 sm:inline">/</span>
         <h1 className="truncate text-sm font-semibold text-white">{challenge.title}</h1>
         <DifficultyBadge difficulty={challenge.difficulty} />
+        {challenge.difficulty === 'Beginner' && (
+          <span className="hidden text-xs text-slate-400 sm:inline">
+            Lesson {tutorial.indexOf(challenge) + 1} of {tutorial.length}
+          </span>
+        )}
         {progress?.solved && <span className="text-xs text-emerald-400">✓ Solved</span>}
         <div className="ml-auto flex items-center gap-2">
           <button className="btn-ghost" onClick={() => navigate('/')}>
@@ -333,7 +338,7 @@ function TabButton({ active, onClick, children }: { active: boolean; onClick: ()
   )
 }
 
-function TestResults({ status, result }: { status: string; result: RunResult | null }) {
+function TestResults({ status, result, next }: { status: string; result: RunResult | null; next?: Challenge }) {
   if (status === 'running') {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3 text-slate-400">
@@ -369,6 +374,11 @@ function TestResults({ status, result }: { status: string; result: RunResult | n
         <p className="mt-3 rounded bg-emerald-500/10 p-2 text-sm text-emerald-300">
           🎉 All tests passed! The solution tab is now unlocked.
         </p>
+      )}
+      {result.percent === 100 && next && (
+        <Link to={`/challenge/${next.slug}`} className="btn-primary mt-3 w-full justify-center">
+          {next.difficulty === 'Beginner' ? `Next lesson: ${next.title.replace(/^Lesson \d+:\s*/, '')}` : `Next challenge: ${next.title}`} →
+        </Link>
       )}
       {result.error && (
         <pre className="mt-3 whitespace-pre-wrap rounded bg-rose-500/10 p-2 text-xs text-rose-300">{result.error}</pre>

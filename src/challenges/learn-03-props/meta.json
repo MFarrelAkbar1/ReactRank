@@ -1,0 +1,10 @@
+{
+  "slug": "learn-03-props",
+  "title": "Lesson 3: Props",
+  "difficulty": "Beginner",
+  "topics": ["props", "components"],
+  "order": 3,
+  "estimatedMinutes": 10,
+  "language": "react",
+  "activeFile": "/components/Greeting.js"
+}
