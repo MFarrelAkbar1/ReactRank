@@ -1,0 +1,9 @@
+{
+  "slug": "learn-02-expressions",
+  "title": "Lesson 2: JavaScript Inside JSX",
+  "difficulty": "Beginner",
+  "topics": ["JSX", "expressions"],
+  "order": 2,
+  "estimatedMinutes": 8,
+  "language": "react"
+}
