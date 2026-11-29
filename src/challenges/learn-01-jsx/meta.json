@@ -1,0 +1,9 @@
+{
+  "slug": "learn-01-jsx",
+  "title": "Lesson 1: Your First Component",
+  "difficulty": "Beginner",
+  "topics": ["JSX", "components"],
+  "order": 1,
+  "estimatedMinutes": 5,
+  "language": "react"
+}
