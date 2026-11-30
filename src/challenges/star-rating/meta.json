@@ -1,0 +1,9 @@
+{
+  "slug": "star-rating",
+  "title": "Star Rating",
+  "difficulty": "Easy",
+  "topics": ["useState", "events", "list rendering"],
+  "order": 15,
+  "estimatedMinutes": 15,
+  "language": "react"
+}
