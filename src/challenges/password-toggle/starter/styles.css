@@ -1,0 +1,44 @@
+body {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.field {
+  width: 20rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+input {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+}
+
+button {
+  width: 4rem;
+  cursor: pointer;
+}
+
+.hint {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.hint.short {
+  color: #b91c1c;
+}
+
+.hint.good {
+  color: #15803d;
+}
