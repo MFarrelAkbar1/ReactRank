@@ -1,0 +1,9 @@
+{
+  "slug": "password-toggle",
+  "title": "Show / Hide Password",
+  "difficulty": "Easy",
+  "topics": ["controlled inputs", "useState", "conditional rendering"],
+  "order": 16,
+  "estimatedMinutes": 15,
+  "language": "react"
+}
