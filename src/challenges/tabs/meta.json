@@ -1,0 +1,9 @@
+{
+  "slug": "tabs",
+  "title": "Tabs",
+  "difficulty": "Easy",
+  "topics": ["useState", "conditional rendering", "list rendering"],
+  "order": 14,
+  "estimatedMinutes": 15,
+  "language": "react"
+}

@@ -1,0 +1,27 @@
+body {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.star {
+  font-size: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #f59e0b;
+  line-height: 1;
+}
+
+.reset {
+  padding: 0.35rem 1rem;
+  cursor: pointer;
+}

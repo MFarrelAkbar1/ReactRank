@@ -1,0 +1,44 @@
+body {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.calculator {
+  width: 18rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+input {
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+}
+
+.tips {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.tips button {
+  flex: 1;
+  padding: 0.4rem;
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.tips button[aria-pressed="true"] {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
