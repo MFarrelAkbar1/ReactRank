@@ -1,6 +1,6 @@
 # Lesson 8: Putting It Together
 
-This is the last tutorial lesson. You will combine everything: **state**, **events**, a **controlled input**, **conditional text** and **lists**.
+Time to combine everything so far: **state**, **events**, a **controlled input**, **conditional text** and **lists**.
 
 ## One new idea: update arrays by making a new array
 
@@ -59,4 +59,4 @@ remove "milk"              → eggs           · 1 item
 
 ## What's next?
 
-When you finish this lesson, you are ready for the **Easy** challenges. **Todo Filter** is a good next step: it is this shopping list plus checkboxes and filters.
+Next you will learn to style elements from state, handle forms, share state between components, update items in a list and run side effects.
