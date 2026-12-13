@@ -1,0 +1,36 @@
+body {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  color: #1e293b;
+}
+
+.app {
+  max-width: 28rem;
+  width: 100%;
+}
+
+input {
+  padding: 0.4rem 0.6rem;
+  font-size: 1rem;
+}
+
+button {
+  font-size: 1rem;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+.error {
+  color: #dc2626;
+}
+
+.success {
+  color: #16a34a;
+  font-weight: 600;
+}
