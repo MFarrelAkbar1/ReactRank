@@ -1,0 +1,9 @@
+{
+  "slug": "learn-09-styling",
+  "title": "Lesson 9: Dynamic Styles",
+  "difficulty": "Beginner",
+  "topics": ["styling", "className", "useState"],
+  "order": 9,
+  "estimatedMinutes": 10,
+  "language": "react"
+}
