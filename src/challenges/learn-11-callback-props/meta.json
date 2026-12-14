@@ -1,0 +1,10 @@
+{
+  "slug": "learn-11-callback-props",
+  "title": "Lesson 11: Passing Functions as Props",
+  "difficulty": "Beginner",
+  "topics": ["props", "events", "components"],
+  "order": 11,
+  "estimatedMinutes": 12,
+  "language": "react",
+  "activeFile": "/components/ColorButton.js"
+}
