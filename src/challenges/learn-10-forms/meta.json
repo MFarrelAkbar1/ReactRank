@@ -1,0 +1,9 @@
+{
+  "slug": "learn-10-forms",
+  "title": "Lesson 10: Submitting Forms",
+  "difficulty": "Beginner",
+  "topics": ["forms", "events", "controlled inputs"],
+  "order": 10,
+  "estimatedMinutes": 12,
+  "language": "react"
+}
