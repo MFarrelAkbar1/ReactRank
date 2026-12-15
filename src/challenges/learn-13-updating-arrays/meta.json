@@ -1,0 +1,9 @@
+{
+  "slug": "learn-13-updating-arrays",
+  "title": "Lesson 13: Updating Items in a List",
+  "difficulty": "Beginner",
+  "topics": ["immutability", "list rendering", "useState"],
+  "order": 13,
+  "estimatedMinutes": 15,
+  "language": "react"
+}
