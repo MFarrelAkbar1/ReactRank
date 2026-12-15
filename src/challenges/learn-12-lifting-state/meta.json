@@ -1,0 +1,10 @@
+{
+  "slug": "learn-12-lifting-state",
+  "title": "Lesson 12: Lifting State Up",
+  "difficulty": "Beginner",
+  "topics": ["lifting state", "props", "useState"],
+  "order": 12,
+  "estimatedMinutes": 15,
+  "language": "react",
+  "activeFile": "/components/TeamScore.js"
+}
