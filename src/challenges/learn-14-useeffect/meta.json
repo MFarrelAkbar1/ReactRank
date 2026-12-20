@@ -1,0 +1,9 @@
+{
+  "slug": "learn-14-useeffect",
+  "title": "Lesson 14: Side Effects with useEffect",
+  "difficulty": "Beginner",
+  "topics": ["useEffect", "useState"],
+  "order": 14,
+  "estimatedMinutes": 12,
+  "language": "react"
+}
