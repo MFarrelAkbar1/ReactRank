@@ -1,10 +1,10 @@
+// import
 import { useState } from "react";
 
 export default function usePagination(items, pageSize) {
   const [requestedPage, setRequestedPage] = useState(1);
 
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
-  const page = Math.min(Math.max(requestedPage, 1), totalPages);
 
   const start = (page - 1) * pageSize;
   const pageItems = items.slice(start, start + pageSize);
